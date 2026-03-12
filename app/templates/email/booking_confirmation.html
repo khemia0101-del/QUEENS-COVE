@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body style="font-family:-apple-system,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#333">
+    <div style="background:#0c4a6e;color:white;padding:20px;border-radius:10px 10px 0 0;text-align:center">
+        <h1 style="margin:0;font-size:24px">Booking Confirmed!</h1>
+        <p style="margin:5px 0 0;opacity:0.8">{{ property_name }}</p>
+    </div>
+    <div style="background:#f9fafb;padding:25px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 10px 10px">
+        <p>Aloha {{ tenant_name }},</p>
+        <p>Your booking for <strong>{{ room_name }}</strong> has been confirmed!</p>
+
+        <div style="background:white;border:2px solid #059669;border-radius:8px;padding:15px;margin:15px 0">
+            <p><strong>Check-in:</strong> {{ check_in }}<br>
+            <strong>Check-out:</strong> {{ check_out }}</p>
+        </div>
+
+        <h3 style="color:#0c4a6e">Pricing Breakdown</h3>
+        <table style="width:100%;border-collapse:collapse;margin:10px 0">
+            <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px">Base Rent</td><td style="padding:8px;text-align:right">${{ pricing.weekly_base_rent }}/week</td></tr>
+            <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px">Cleaning</td><td style="padding:8px;text-align:right">${{ pricing.weekly_cleaning_fee }}/week</td></tr>
+            <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px">Utilities (shared)</td><td style="padding:8px;text-align:right">~${{ pricing.weekly_utility_fee }}/week</td></tr>
+            <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px">Common Area</td><td style="padding:8px;text-align:right">${{ pricing.weekly_common_area_fee }}/week</td></tr>
+            <tr style="border-bottom:1px solid #e5e7eb"><td style="padding:8px">Insurance</td><td style="padding:8px;text-align:right">${{ pricing.weekly_insurance_fee }}/week</td></tr>
+            <tr style="background:#fef3c7;font-weight:bold"><td style="padding:8px">Weekly Total</td><td style="padding:8px;text-align:right">${{ pricing.weekly_total }}/week</td></tr>
+        </table>
+
+        <div style="background:#fef3c7;border-left:4px solid #d97706;padding:15px;margin:15px 0;border-radius:0 8px 8px 0">
+            <strong>Security Deposit: ${{ security_deposit }}</strong> (2 months)
+            <br>First half (${{ security_deposit / 2 }}) due at lease signing.
+            <br>Second half due before move-in.
+        </div>
+
+        <p>We'll send you check-in instructions closer to your arrival date.</p>
+        <p>Welcome to your new Hawaiian home!</p>
+
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0">
+        <p style="color:#6b7280;font-size:13px">{{ property_name }} | 54-223 Kamehameha Hwy, Hauula, HI 96717</p>
+    </div>
+</body>
+</html>

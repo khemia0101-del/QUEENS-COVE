@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ property_name }} — Women's Oceanfront Retreat in Hauula, Hawaii</title>
+    <meta name="description" content="Queens Cove — a women-focused oceanfront retreat on Oahu's North Shore. Furnished rooms starting at $600/week. Safe, supportive community for women professionals.">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">{{ property_name }}</div>
+    <nav>
+        <a href="#rooms">Rooms</a>
+        <a href="#pricing">What's Included</a>
+        <a href="#addons">Services</a>
+        <a href="#inquiry-section">Book Now</a>
+        <a href="#rules">House Rules</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Your Oceanfront Sanctuary</h1>
+    <p>A women-focused retreat on Oahu's North Shore. Safe, supportive community living in a stunning oceanfront property — designed for women who work hard and deserve a beautiful place to come home to.</p>
+    <div class="price-badge">
+        <div class="amount">From ${{ weekly_base_rent }}/week</div>
+        <div class="note">Furnished rooms with WiFi, kitchen, laundry & parking included</div>
+    </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="section" id="gallery">
+    <div class="gallery-grid" id="gallery-container">
+        <!-- Photos will be loaded from static/images/ -->
+    </div>
+</section>
+
+<!-- ROOMS -->
+<section class="section" id="rooms">
+    <h2>Available Rooms</h2>
+    <p class="subtitle">9 furnished rooms across two oceanfront homes — a safe, women-only community with all the essentials</p>
+    <div class="rooms-grid" id="rooms-container">
+        <p>Loading rooms...</p>
+    </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="section section-alt" id="pricing">
+    <h2>From ${{ weekly_base_rent }}/Week — Everything You Need</h2>
+    <p class="subtitle">Fully furnished rooms in an oceanfront property with all the essentials</p>
+
+    <div class="addons-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="addon-card"><h4>WiFi</h4><p>High-speed internet throughout the property</p></div>
+        <div class="addon-card"><h4>Kitchen Access</h4><p>Full shared kitchen in each house</p></div>
+        <div class="addon-card"><h4>Laundry</h4><p>Washer & dryer on-site</p></div>
+        <div class="addon-card"><h4>Parking</h4><p>Designated parking spot included</p></div>
+    </div>
+</section>
+
+<!-- ADD-ON SERVICES -->
+<section class="section" id="addons">
+    <h2>Add-On Services</h2>
+    <p class="subtitle">Make your stay effortless with our premium services</p>
+
+    <div class="addons-grid">
+        <div class="addon-card">
+            <h4>Breakfast Plan</h4>
+            <div class="addon-price">$150/week</div>
+            <p>Daily Hawaiian-style breakfast. Fresh tropical fruits, local favorites, coffee & juice.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Half Board (Breakfast + Dinner)</h4>
+            <div class="addon-price">$300/week</div>
+            <p>Two meals daily with locally sourced ingredients. Rotating menu of island cuisine.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Full Board (3 Meals)</h4>
+            <div class="addon-price">$400/week</div>
+            <p>Three meals daily. Never worry about cooking — focus on work or adventure.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Airport Transportation</h4>
+            <div class="addon-price">$75 one-way · $125 round-trip</div>
+            <p>HNL airport pickup and/or dropoff. Stress-free arrival to your new home.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Local Transportation</h4>
+            <div class="addon-price">$200/week</div>
+            <p>Daily rides within North Shore — commute to work, run errands, explore the coast.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Grocery Run Service</h4>
+            <div class="addon-price">$50/week</div>
+            <p>Weekly grocery shopping and delivery. Just send your list.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Laundry Service</h4>
+            <div class="addon-price">$50/week</div>
+            <p>Weekly wash, dry, and fold. Delivered to your room.</p>
+        </div>
+        <div class="addon-card">
+            <h4>Beach & Surf Equipment</h4>
+            <div class="addon-price">$75/week</div>
+            <p>Surfboard, snorkel gear, boogie board, beach chairs & umbrella. The ocean is right there.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INQUIRY FORM -->
+<section class="section section-alt" id="inquiry-section">
+    <h2>Book Your Room</h2>
+    <p class="subtitle">Submit an inquiry and we'll get back to you within a few hours with availability and details</p>
+
+    <form class="inquiry-form" onsubmit="submitInquiry(event)">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first_name">First Name *</label>
+                <input type="text" id="first_name" name="first_name" required>
+            </div>
+            <div class="form-group">
+                <label for="last_name">Last Name *</label>
+                <input type="text" id="last_name" name="last_name" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="room_id">Preferred Room</label>
+            <select id="room_id" name="room_id">
+                <option value="">Any available room</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="check_in">Check-In Date *</label>
+                <input type="date" id="check_in" name="check_in" required>
+            </div>
+            <div class="form-group">
+                <label for="check_out">Check-Out Date *</label>
+                <input type="date" id="check_out" name="check_out" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="num_guests">Number of Guests</label>
+                <select id="num_guests" name="num_guests">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="employment">Employment / Occupation</label>
+                <input type="text" id="employment" name="employment" placeholder="e.g., Travel nurse at Queen's Medical">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="reason_for_stay">Reason for Stay</label>
+            <input type="text" id="reason_for_stay" name="reason_for_stay" placeholder="e.g., 13-week nursing assignment">
+        </div>
+
+        <div class="form-group">
+            <label>Add-On Services (optional)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.5rem">
+                {% for key, addon in addons.items() %}
+                <label style="display:flex;align-items:center;gap:0.5rem;font-weight:normal;font-size:0.9rem">
+                    <input type="checkbox" class="addon-checkbox" value="{{ key }}">
+                    {{ addon.label }}
+                    {% if addon.get('weekly') %} — ${{ addon.weekly }}/wk{% endif %}
+                    {% if addon.get('per_trip') %} — ${{ addon.per_trip }}/trip{% endif %}
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" rows="3" placeholder="Any questions or special requests?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Submit Inquiry</button>
+    </form>
+    <div id="inquiry-result"></div>
+</section>
+
+<!-- HOUSE RULES -->
+<section class="section" id="rules">
+    <h2>House Rules</h2>
+    <p class="subtitle">A few guidelines to keep our shared home comfortable for everyone</p>
+    <ul class="rules-list">
+        <li>No smoking inside the property</li>
+        <li>Quiet hours: 10 PM — 7 AM</li>
+        <li>Guests must be registered; no overnight guests without prior approval</li>
+        <li>Keep shared spaces (kitchen, bathroom, living area) clean after use</li>
+        <li>No pets without prior written approval</li>
+        <li>Parking in designated areas only</li>
+        <li>Respect other tenants' privacy and personal space</li>
+        <li>No illegal activities on the property</li>
+        <li>Report maintenance issues promptly</li>
+        <li>Recycling and trash placed in designated bins on collection days</li>
+    </ul>
+</section>
+
+<!-- ABOUT / LOCATION -->
+<section class="section section-alt">
+    <h2>About Queens Cove</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+        <div>
+            <p>{{ property_name }} is a women-focused oceanfront retreat in Hauula on Oahu's North Shore. Originally built in 1950, the two-home compound has been lovingly restored with African Mahogany trim throughout and white coral flooring that brings the ocean indoors.</p>
+            <br>
+            <p>We created Queens Cove because women deserve a safe, beautiful place to call home — whether you're here for a 13-week assignment, a career move, or a fresh start. Our community is built on mutual respect, shared spaces, and the aloha spirit.</p>
+            <br>
+            <p>The property sits on over 10,000 sq ft of land with direct ocean frontage. The beach is just a short walk away.</p>
+            <br>
+            <p><strong>Address:</strong> {{ address }}</p>
+        </div>
+        <div>
+            <h3 style="margin-bottom:0.75rem">Ideal For</h3>
+            <ul style="list-style:none;line-height:2">
+                <li>Travel nurses & healthcare professionals</li>
+                <li>Remote workers seeking island life</li>
+                <li>Women in military service on temporary duty</li>
+                <li>Women in trades & construction on Oahu</li>
+                <li>Visiting academics & researchers</li>
+                <li>Women relocating to Hawaii</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <h3>{{ property_name }}</h3>
+    <p>{{ address }}</p>
+    <p style="margin-top:1rem">&copy; 2026 {{ property_name }}. All rights reserved.</p>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body style="font-family:-apple-system,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#333">
+    <div style="background:#0c4a6e;color:white;padding:20px;border-radius:10px 10px 0 0;text-align:center">
+        <h1 style="margin:0;font-size:24px">Check-In Instructions</h1>
+        <p style="margin:5px 0 0;opacity:0.8">{{ property_name }}</p>
+    </div>
+    <div style="background:#f9fafb;padding:25px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 10px 10px">
+        <p>Aloha {{ tenant_name }},</p>
+        <p>We're excited to welcome you! Here are your check-in instructions:</p>
+
+        <div style="white-space:pre-wrap;line-height:1.8;margin:15px 0">{{ instructions }}</div>
+
+        <div style="background:#dbeafe;border-radius:8px;padding:15px;margin:15px 0">
+            <strong>Property Address:</strong><br>
+            {{ address }}
+        </div>
+
+        <p>See you soon! If you have any questions before arrival, just reply to this email.</p>
+
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0">
+        <p style="color:#6b7280;font-size:13px">{{ property_name }} | {{ address }}</p>
+    </div>
+</body>
+</html>

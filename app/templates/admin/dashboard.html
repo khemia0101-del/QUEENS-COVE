@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — {{ property_name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <h2>{{ property_name }}</h2>
+        <nav>
+            <a href="#overview" class="active">Dashboard</a>
+            <a href="#bookings-panel">Bookings</a>
+            <a href="#tenants-panel">Tenants</a>
+            <a href="#payments-panel">Payments</a>
+            <a href="#listings-panel">Listings</a>
+            <a href="#chat-panel">AI Agent</a>
+            <a href="#reports-panel">Reports</a>
+            <a href="/" target="_blank">View Website</a>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main" id="dashboard-content">
+        <h1>Property Dashboard</h1>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="overview">
+            <div class="stat-card">
+                <div class="label">Occupied Rooms</div>
+                <div class="value" id="stat-occupied">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Available Rooms</div>
+                <div class="value success" id="stat-available">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Pending Inquiries</div>
+                <div class="value" id="stat-inquiries">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Revenue (This Month)</div>
+                <div class="value success" id="stat-revenue">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Occupancy Rate</div>
+                <div class="value" id="stat-occupancy">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Overdue Payments</div>
+                <div class="value alert" id="stat-overdue">—</div>
+            </div>
+        </div>
+
+        <!-- Bookings -->
+        <div class="panel" id="bookings-panel">
+            <h3>Bookings</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Tenant</th><th>Room</th><th>Check-in</th><th>Check-out</th>
+                        <th>Rate</th><th>Status</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-tbody">
+                    <tr><td colspan="8">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tenants -->
+        <div class="panel" id="tenants-panel">
+            <h3>Tenants</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Phone</th><th>Employment</th><th>Source</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="tenants-tbody">
+                    <tr><td colspan="6">Loading...</td></tr>
+                </tbody>
+            </table>
+            <div id="screening-result" style="margin-top:1rem"></div>
+        </div>
+
+        <!-- Listings -->
+        <div class="panel" id="listings-panel">
+            <h3>Generate Listings</h3>
+            <p style="color:#6b7280;margin-bottom:1rem">Generate platform-optimized listing content for each room. Copy and paste to the platform.</p>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem">
+                <select id="listing-room" style="padding:0.5rem;border:2px solid #e5e7eb;border-radius:6px">
+                    <option value="1">Ocean Master Suite</option>
+                    <option value="2">Coral Room</option>
+                    <option value="3">Mahogany Room</option>
+                    <option value="4">Sunrise Suite</option>
+                    <option value="5">Tradewind Room</option>
+                    <option value="6">Plumeria Room</option>
+                    <option value="7">Hibiscus Room</option>
+                    <option value="8">Kukui Room</option>
+                    <option value="9">Hala Room</option>
+                </select>
+                <button class="btn btn-primary" style="font-size:0.85rem;padding:0.5rem 1rem"
+                    onclick="generateListing(document.getElementById('listing-room').value, 'furnished_finder')">
+                    Furnished Finder
+                </button>
+                <button class="btn btn-primary" style="font-size:0.85rem;padding:0.5rem 1rem"
+                    onclick="generateListing(document.getElementById('listing-room').value, 'airbnb')">
+                    Airbnb
+                </button>
+                <button class="btn btn-primary" style="font-size:0.85rem;padding:0.5rem 1rem"
+                    onclick="generateListing(document.getElementById('listing-room').value, 'craigslist')">
+                    Craigslist
+                </button>
+                <button class="btn btn-primary" style="font-size:0.85rem;padding:0.5rem 1rem"
+                    onclick="generateListing(document.getElementById('listing-room').value, 'facebook')">
+                    Facebook
+                </button>
+                <button class="btn btn-secondary" style="font-size:0.85rem;padding:0.5rem 1rem"
+                    onclick="generateListing(document.getElementById('listing-room').value, 'website')">
+                    Website
+                </button>
+            </div>
+            <div id="listing-result"></div>
+        </div>
+
+        <!-- AI Agent Chat -->
+        <div class="panel" id="chat-panel">
+            <h3>AI Property Agent</h3>
+            <p style="color:#6b7280;margin-bottom:1rem">Ask the AI agent anything about property status, tenant management, or get recommendations.</p>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-message agent">
+                        Aloha! I'm your AI property manager for Hauula Oceanfront Retreat.
+                        Ask me about room availability, tenant screening, revenue, maintenance,
+                        or anything else about the property.
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chat-input" placeholder="Ask the AI agent..."
+                           onkeypress="handleChatKeypress(event)">
+                    <button onclick="sendChatMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="panel" id="reports-panel">
+            <h3>Reports</h3>
+            <button class="btn btn-primary" onclick="generateReport()">Generate Weekly Report</button>
+            <div id="report-result" style="margin-top:1rem"></div>
+        </div>
+
+    </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

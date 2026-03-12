@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body style="font-family:-apple-system,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#333">
+    <div style="background:#0c4a6e;color:white;padding:20px;border-radius:10px 10px 0 0;text-align:center">
+        <h1 style="margin:0;font-size:24px">{{ property_name }}</h1>
+        <p style="margin:5px 0 0;opacity:0.8">Oceanfront Living in Hauula, Hawaii</p>
+    </div>
+    <div style="background:#f9fafb;padding:25px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 10px 10px">
+        <p>Aloha {{ tenant_name }},</p>
+        <p>Mahalo for your interest in <strong>{{ room_name }}</strong> at {{ property_name }}!</p>
+        <div style="white-space:pre-wrap;line-height:1.8">{{ response_body }}</div>
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0">
+        <p style="color:#6b7280;font-size:13px">{{ property_name }} | 54-223 Kamehameha Hwy, Hauula, HI 96717</p>
+        <p style="color:#6b7280;font-size:13px">&copy; {{ year }} {{ property_name }}</p>
+    </div>
+</body>
+</html>

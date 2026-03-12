@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: queens-cove
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: AI_MODEL
+        value: moonshotai/kimi-k2.5
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./hauula.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
